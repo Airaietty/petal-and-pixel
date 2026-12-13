@@ -1,0 +1,205 @@
+[
+  {
+    "id": "BOT001",
+    "category": "Botany",
+    "title": "Photosynthesis",
+    "keywords": [
+      "plants",
+      "sunlight",
+      "photosynthesis",
+      "oxygen",
+      "chlorophyll"
+    ],
+    "content": "Photosynthesis is the process in which plants use light energy to produce carbohydrates from carbon dioxide and water. Oxygen is released during oxygen-producing photosynthesis. Chlorophyll helps plants absorb light energy.",
+    "data_type": "factual",
+    "source": "OpenStax Biology 2e, Section 8.1",
+    "url": "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis"
+  },
+  {
+    "id": "BOT002",
+    "category": "Botany",
+    "title": "Flowering Plants",
+    "keywords": [
+      "flowers",
+      "flowering plants",
+      "angiosperms",
+      "seeds",
+      "fruit"
+    ],
+    "content": "Angiosperms are flowering plants that produce seeds enclosed within fruits. Flowers contain reproductive structures that help plants reproduce. Many flowering plants depend on animals or wind for pollination.",
+    "data_type": "factual",
+    "source": "OpenStax Biology 2e, Section 26.3",
+    "url": "https://openstax.org/books/biology-2e/pages/26-3-angiosperms"
+  },
+  {
+    "id": "BOT003",
+    "category": "Botany",
+    "title": "Pollination",
+    "keywords": [
+      "pollination",
+      "bees",
+      "butterflies",
+      "pollen",
+      "flowers"
+    ],
+    "content": "Pollination is the transfer of pollen to the stigma of a flower. Bees, butterflies, birds, wind, and other agents can transport pollen. Pollination is an important step in the sexual reproduction of flowering plants.",
+    "data_type": "factual",
+    "source": "OpenStax Biology 2e, Section 32.2",
+    "url": "https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization"
+  },
+  {
+    "id": "BOOK001",
+    "category": "Book Corner",
+    "title": "The Secret Garden",
+    "keywords": [
+      "books",
+      "reading",
+      "garden",
+      "nature",
+      "friendship",
+      "secret garden"
+    ],
+    "content": "The Secret Garden is a novel by Frances Hodgson Burnett, first published in 1911. It follows Mary Lennox as she discovers a neglected garden and develops friendships while helping restore it. The story explores personal growth, friendship, and connection with nature.",
+    "data_type": "factual",
+    "source": "Project Gutenberg, Ebook 113",
+    "url": "https://www.gutenberg.org/ebooks/113"
+  },
+  {
+    "id": "BOOK002",
+    "category": "Book Corner",
+    "title": "Alice's Adventures in Wonderland",
+    "keywords": [
+      "books",
+      "reading",
+      "fantasy",
+      "adventure",
+      "alice",
+      "wonderland"
+    ],
+    "content": "Alice's Adventures in Wonderland is an 1865 novel by Lewis Carroll. Alice enters a strange imaginary world filled with unusual characters and puzzling situations. Readers can explore themes of curiosity, imagination, language, and identity.",
+    "data_type": "factual",
+    "source": "Project Gutenberg, Ebook 11",
+    "url": "https://www.gutenberg.org/ebooks/11"
+  },
+  {
+    "id": "LEARN001",
+    "category": "Learning Cafe",
+    "title": "Retrieval Practice",
+    "keywords": [
+      "study",
+      "memory",
+      "quiz",
+      "learning",
+      "recall",
+      "retrieval practice"
+    ],
+    "content": "Retrieval practice is a study technique that involves recalling information from memory rather than repeatedly reading notes. Learners can practice by answering questions, using flashcards, or explaining a topic without looking at the material.",
+    "data_type": "factual",
+    "source": "Cornell University Learning Strategies Center",
+    "url": "https://lsc.cornell.edu/how-to-study/studying-for-and-taking-exams/effective-study-strategies/"
+  },
+  {
+    "id": "LEARN002",
+    "category": "Learning Cafe",
+    "title": "Spaced Practice",
+    "keywords": [
+      "study",
+      "review",
+      "schedule",
+      "learning",
+      "retention",
+      "spaced practice"
+    ],
+    "content": "Spaced practice involves reviewing learning material across multiple sessions instead of studying everything at once. Distributing study sessions over time can improve long-term retention.",
+    "data_type": "factual",
+    "source": "Cornell University Learning Strategies Center",
+    "url": "https://lsc.cornell.edu/how-to-study/studying-for-and-taking-exams/effective-study-strategies/"
+  },
+  {
+    "id": "SDG001",
+    "category": "Quality Education",
+    "title": "Sustainable Development Goal 4",
+    "keywords": [
+      "sdg",
+      "sdg 4",
+      "education",
+      "quality education",
+      "lifelong learning",
+      "sustainability"
+    ],
+    "content": "Sustainable Development Goal 4 promotes fair access to quality education and opportunities to continue learning throughout life. Petal & Pixel supports this goal by providing an interactive learning environment for students and casual learners.",
+    "data_type": "factual",
+    "source": "United Nations Sustainable Development Goal 4; project alignment statement by Petal & Pixel",
+    "url": "https://sdgs.un.org/goals/goal4"
+  },
+  {
+    "id": "GAME001",
+    "category": "Adventure World",
+    "title": "The Petal & Pixel Cafe",
+    "keywords": [
+      "cafe",
+      "lore",
+      "world",
+      "flora",
+      "story",
+      "petal and pixel"
+    ],
+    "content": "In the fictional world of Petal & Pixel, a magical cafe serves as the home base of adventurers. Flora is its librarian, barista, and learning companion. Visitors explore books, discover nature, and prepare for educational adventures.",
+    "data_type": "fictional",
+    "source": "Petal & Pixel original project lore",
+    "url": null
+  },
+  {
+    "id": "GAME002",
+    "category": "Adventure World",
+    "title": "The Crimson Archive",
+    "keywords": [
+      "crimson",
+      "archive",
+      "gaming",
+      "adventure",
+      "library",
+      "rpg",
+      "lore"
+    ],
+    "content": "The Crimson Archive is a fictional library hidden beneath the Petal & Pixel Cafe. Its entrance is marked by a red lantern and a black rose emblem. It contains mysterious books and educational puzzles that encourage adventurers to explore new knowledge.",
+    "data_type": "fictional",
+    "source": "Petal & Pixel original project lore",
+    "url": null
+  },
+  {
+    "id": "GAME003",
+    "category": "Adventure World",
+    "title": "The Moonbloom Garden",
+    "keywords": [
+      "moonbloom",
+      "garden",
+      "magical flower",
+      "fantasy",
+      "adventure",
+      "lore"
+    ],
+    "content": "The Moonbloom Garden is a fictional location in Petal & Pixel where magical flowers glow beneath moonlight. Its signature flower is the Silver Moonbloom, an imaginary flower with seven silver petals and a crimson center. The garden symbolizes curiosity and personal growth.",
+    "data_type": "fictional",
+    "source": "Petal & Pixel original project lore",
+    "url": null
+  },
+  {
+    "id": "GAME004",
+    "category": "Adventure World",
+    "title": "The Matcha and Crimson Guilds",
+    "keywords": [
+      "guild",
+      "guilds",
+      "matcha",
+      "crimson",
+      "gaming",
+      "teamwork",
+      "lore"
+    ],
+    "content": "Petal & Pixel has two fictional adventurer guilds. The Matcha Guild represents creativity, curiosity, and growth. The Crimson Guild represents courage, strategy, and determination. Both guilds value education, cooperation, and discovery. They represent complementary approaches to learning.",
+    "data_type": "fictional",
+    "source": "Petal & Pixel original project lore",
+    "url": null
+  }
+]
