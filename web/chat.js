@@ -1,6 +1,6 @@
 // ==========================================
 // PETAL & PIXEL
-// Chat Interaction and Pixel Art Interface
+// Final Frontend and User Experience
 // ==========================================
 
 const form = document.querySelector("#chat");
@@ -11,6 +11,7 @@ const reset = document.querySelector("#reset");
 const send = document.querySelector("#send");
 
 let busy = true;
+let configured = false;
 let typingRow = null;
 let typingTimer = null;
 
@@ -42,6 +43,8 @@ const pixelIcons = {
   "🎉": "1F389",
   "💖": "1F496",
   "🪙": "1FA99",
+  "⚔": "2694",
+  "🛡": "1F6E1",
   "✿": "1F338"
 };
 
@@ -68,9 +71,6 @@ function createPixelIcon(character, size = 24) {
 
   return image;
 }
-
-// Convert supported emojis into pixel images.
-// All other text remains safe, plain text.
 
 function renderPixelText(element, text, size = 20) {
   const fragment = document.createDocumentFragment();
@@ -137,13 +137,19 @@ function setBusy(value) {
   busy = value;
 
   reset.disabled = value;
-  send.disabled = value;
-  input.readOnly = value;
+  send.disabled = value || !configured;
+  input.readOnly = value || !configured;
 
   form.setAttribute(
     "aria-busy",
     String(value)
   );
+
+  document
+    .querySelectorAll(".nav-item, .starter-question")
+    .forEach(button => {
+      button.disabled = value || !configured;
+    });
 }
 
 function scrollToBottom() {
@@ -151,10 +157,70 @@ function scrollToBottom() {
 }
 
 // ==========================================
+// SAFE CLICKABLE SOURCE LINKS
+// ==========================================
+
+function renderAssistantText(element, text) {
+  const parts = String(text).split(
+    /(https?:\/\/[^\s<>"']+)/g
+  );
+
+  parts.forEach(part => {
+    if (!/^https?:\/\//i.test(part)) {
+      renderPixelText(element, part);
+      return;
+    }
+
+    const cleanURL = part.replace(/[.,;!?]+$/, "");
+    const trailing = part.slice(cleanURL.length);
+
+    try {
+      const url = new URL(cleanURL);
+
+      if (
+        url.protocol !== "https:" &&
+        url.protocol !== "http:"
+      ) {
+        throw new Error("Unsupported URL");
+      }
+
+      const link = document.createElement("a");
+
+      link.href = url.href;
+      link.textContent = cleanURL;
+
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      link.style.color = "#742630";
+      link.style.fontWeight = "bold";
+      link.style.textDecoration = "underline";
+      link.style.overflowWrap = "anywhere";
+
+      element.appendChild(link);
+
+      if (trailing) {
+        element.appendChild(
+          document.createTextNode(trailing)
+        );
+      }
+
+    } catch {
+      renderPixelText(element, part);
+    }
+  });
+}
+
+// ==========================================
 // MESSAGE DESIGN
 // ==========================================
 
 function addMessage(role, message) {
+  const welcome =
+    document.querySelector("#welcome-screen");
+
+  if (welcome) welcome.remove();
+
   const row = document.createElement("article");
 
   const isUser = role === "user";
@@ -163,16 +229,16 @@ function addMessage(role, message) {
     ? "user"
     : "assistant";
 
-  // Separate name and avatar.
-
   const header = document.createElement("div");
 
-  header.style.display = "flex";
-  header.style.alignItems = "center";
-  header.style.gap = "8px";
-  header.style.marginBottom = "10px";
-  header.style.fontSize = "12px";
-  header.style.fontWeight = "bold";
+  Object.assign(header.style, {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    marginBottom: "10px",
+    fontSize: "12px",
+    fontWeight: "bold"
+  });
 
   const avatar = createPixelIcon(
     isUser ? "🎮" : "🌸",
@@ -191,8 +257,6 @@ function addMessage(role, message) {
 
   header.append(avatar, name);
 
-  // Message content remains safe plain text.
-
   const content = document.createElement("div");
 
   content.style.lineHeight = "1.8";
@@ -200,19 +264,261 @@ function addMessage(role, message) {
   if (isUser) {
     content.textContent = message;
   } else {
-    renderPixelText(content, message, 20);
+    renderAssistantText(content, message);
   }
 
   row.append(header, content);
   messages.appendChild(row);
 
-  row.querySelectorAll("img").forEach(image => {
-    image.addEventListener("load", scrollToBottom);
-  });
-
   scrollToBottom();
 
   return row;
+}
+
+// ==========================================
+// WELCOME SCREEN
+// ==========================================
+
+function createGuild(name, icon, description, dark) {
+  const card = document.createElement("div");
+
+  Object.assign(card.style, {
+    padding: "15px",
+    borderRadius: "8px",
+    textAlign: "center",
+
+    background: dark
+      ? "#302126"
+      : "#dce8cc",
+
+    color: dark
+      ? "#f3cbd4"
+      : "#35482e",
+
+    border: dark
+      ? "1px solid #b53845"
+      : "1px solid #8fa779",
+
+    boxShadow: dark
+      ? "3px 3px 0 #742630"
+      : "3px 3px 0 #a9c28b"
+  });
+
+  const image = createPixelIcon(icon, 38);
+
+  const heading = document.createElement("h3");
+  heading.textContent = name;
+
+  heading.style.fontFamily = "Georgia, serif";
+  heading.style.fontSize = "17px";
+  heading.style.margin = "8px 0";
+
+  const text = document.createElement("p");
+  text.textContent = description;
+  text.style.fontSize = "11px";
+
+  card.append(image, heading, text);
+
+  return card;
+}
+
+const starterQuestions = [
+  {
+    label: "Discover a book",
+    icon: "📚",
+    prompt:
+      "Recommend a book from the Petal & Pixel library.",
+    background: "#ebc6d6",
+    color: "#503b48"
+  },
+  {
+    label: "Explore the Crimson Archive",
+    icon: "⚔",
+    prompt:
+      "What is the Crimson Archive in Petal & Pixel?",
+    background: "#742630",
+    color: "#ffffff"
+  },
+  {
+    label: "Visit Moonbloom Garden",
+    icon: "🌷",
+    prompt:
+      "Tell me about the Silver Moonbloom flower.",
+    background: "#a9c28b",
+    color: "#35482e"
+  },
+  {
+    label: "Learn a study technique",
+    icon: "📖",
+    prompt:
+      "Teach me an effective study technique from the library.",
+    background: "#302930",
+    color: "#f4e0e9"
+  }
+];
+
+function fillPrompt(prompt) {
+  if (busy || !configured) return;
+
+  if (input.value.trim()) {
+    status.textContent =
+      "Finish or clear your current message first.";
+
+    input.focus();
+    return;
+  }
+
+  input.value = prompt;
+  input.focus();
+}
+
+function showWelcome() {
+  messages.replaceChildren();
+
+  const welcome = document.createElement("div");
+
+  welcome.id = "welcome-screen";
+
+  Object.assign(welcome.style, {
+    width: "100%",
+    padding: "18px 6px",
+    textAlign: "center"
+  });
+
+  const emblem = createPixelIcon("🌸", 52);
+
+  const title = document.createElement("h2");
+
+  title.textContent = "Welcome, Adventurer!";
+
+  Object.assign(title.style, {
+    fontFamily: "Georgia, serif",
+    color: "#4e663f",
+    fontSize: "28px",
+    margin: "12px 0 5px"
+  });
+
+  const subtitle = document.createElement("p");
+
+  subtitle.textContent =
+    "Two guilds. One world. Endless discoveries.";
+
+  subtitle.style.color = "#8c7469";
+  subtitle.style.fontSize = "13px";
+
+  // Matcha and Crimson guild cards.
+
+  const guilds = document.createElement("div");
+
+  Object.assign(guilds.style, {
+    display: "grid",
+    gridTemplateColumns:
+      "repeat(auto-fit, minmax(145px, 1fr))",
+    gap: "14px",
+    margin: "22px 0"
+  });
+
+  guilds.append(
+    createGuild(
+      "Matcha Guild",
+      "🌿",
+      "Creativity. Curiosity. Growth.",
+      false
+    ),
+
+    createGuild(
+      "Crimson Guild",
+      "⚔",
+      "Courage. Strategy. Determination.",
+      true
+    )
+  );
+
+  const questionHeading =
+    document.createElement("h3");
+
+  questionHeading.textContent =
+    "Where shall your journey begin?";
+
+  questionHeading.style.color = "#453940";
+  questionHeading.style.fontSize = "14px";
+
+  // Clickable starter questions.
+
+  const questionGrid =
+    document.createElement("div");
+
+  Object.assign(questionGrid.style, {
+    display: "grid",
+    gridTemplateColumns:
+      "repeat(auto-fit, minmax(145px, 1fr))",
+    gap: "10px",
+    margin: "14px 0"
+  });
+
+  starterQuestions.forEach(question => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "starter-question";
+
+    Object.assign(button.style, {
+      background: question.background,
+      color: question.color,
+      border: "1px solid #00000020",
+      borderRadius: "6px",
+      padding: "12px",
+      fontSize: "12px",
+      fontWeight: "bold",
+      minHeight: "52px",
+      boxShadow: "2px 2px 0 #00000020"
+    });
+
+    button.appendChild(
+      createPixelIcon(question.icon, 22)
+    );
+
+    button.appendChild(
+      document.createTextNode(
+        " " + question.label
+      )
+    );
+
+    button.disabled = busy || !configured;
+
+    button.addEventListener("click", () => {
+      fillPrompt(question.prompt);
+    });
+
+    questionGrid.appendChild(button);
+  });
+
+  const footer = document.createElement("p");
+
+  footer.textContent =
+    "Knowledge grows one petal at a time.";
+
+  Object.assign(footer.style, {
+    fontFamily: "Georgia, serif",
+    fontStyle: "italic",
+    color: "#8c7469",
+    fontSize: "12px",
+    marginTop: "18px"
+  });
+
+  welcome.append(
+    emblem,
+    title,
+    subtitle,
+    guilds,
+    questionHeading,
+    questionGrid,
+    footer
+  );
+
+  messages.appendChild(welcome);
+
+  messages.scrollTop = 0;
 }
 
 // ==========================================
@@ -258,7 +564,6 @@ function hideTyping() {
 
 // ==========================================
 // API REQUESTS
-// Original Python backend
 // ==========================================
 
 async function request(path, body) {
@@ -273,6 +578,7 @@ async function request(path, body) {
       };
 
   const response = await fetch(path, options);
+
   const result = await response.json();
 
   if (!response.ok) {
@@ -287,6 +593,61 @@ async function request(path, body) {
 }
 
 // ==========================================
+// RAG AND TOOL ACTIVITY INDICATOR
+// ==========================================
+
+function displayToolStatus(tools) {
+  const names = Array.isArray(tools)
+    ? tools
+    : [];
+
+  status.replaceChildren();
+
+  if (names.includes("search_library")) {
+    status.appendChild(
+      createPixelIcon("📚", 18)
+    );
+
+    status.appendChild(
+      document.createTextNode(
+        "Library consulted - search_library"
+      )
+    );
+
+    status.title =
+      "The library tool was called. " +
+      "Check the answer for retrieved information.";
+
+    const otherTools = names.filter(
+      name => name !== "search_library"
+    );
+
+    if (otherTools.length) {
+      status.appendChild(
+        document.createTextNode(
+          " | Other tools: " + otherTools.join(", ")
+        )
+      );
+    }
+
+  } else if (names.length) {
+    status.appendChild(
+      createPixelIcon("🎮", 18)
+    );
+
+    status.appendChild(
+      document.createTextNode(
+        "Tools requested: " + names.join(", ")
+      )
+    );
+
+  } else {
+    status.textContent = "Flora is ready.";
+    status.title = "";
+  }
+}
+
+// ==========================================
 // SEND MESSAGE
 // ==========================================
 
@@ -295,7 +656,7 @@ form.addEventListener("submit", async event => {
 
   const message = input.value.trim();
 
-  if (!message || busy) return;
+  if (!message || busy || !configured) return;
 
   setBusy(true);
 
@@ -324,21 +685,16 @@ form.addEventListener("submit", async event => {
       result.answer
     );
 
-    // Retain visible tool information
-    // for the DS314 demonstration.
-
-    const tools = Array.isArray(result.tools)
-      ? result.tools
-      : [];
-
-    status.textContent = tools.length
-      ? "Tools requested: " + tools.join(", ")
-      : "Flora is ready.";
+    displayToolStatus(result.tools);
 
   } catch (error) {
     hideTyping();
 
     userRow.remove();
+
+    if (!messages.children.length) {
+      showWelcome();
+    }
 
     input.value = message;
 
@@ -366,7 +722,11 @@ input.addEventListener("keydown", event => {
   ) {
     event.preventDefault();
 
-    if (!busy && input.value.trim()) {
+    if (
+      !busy &&
+      configured &&
+      input.value.trim()
+    ) {
       form.requestSubmit();
     }
   }
@@ -389,9 +749,24 @@ reset.addEventListener("click", async () => {
 
     hideTyping();
 
-    messages.replaceChildren();
-
     input.value = "";
+
+    showWelcome();
+
+    const navItems =
+      document.querySelectorAll(".nav-item");
+
+    navItems.forEach((item, index) => {
+      item.classList.toggle(
+        "active",
+        index === 0
+      );
+
+      item.setAttribute(
+        "aria-pressed",
+        String(index === 0)
+      );
+    });
 
     status.textContent =
       "A new adventure begins!";
@@ -408,7 +783,6 @@ reset.addEventListener("click", async () => {
 
 // ==========================================
 // SIDEBAR NAVIGATION
-// Learning shortcuts for the current version
 // ==========================================
 
 const navigationActions = [
@@ -418,23 +792,23 @@ const navigationActions = [
   },
   {
     prompt:
-      "Recommend a book that can help me learn something new.",
+      "Recommend a book from the Petal & Pixel library.",
     notice: "Welcome to the Book Corner."
   },
   {
     prompt:
-      "What educational adventures can I try? Tell me if quest tools are not available yet.",
+      "What educational quests can I try? Tell me if the quest tools are not available yet.",
     notice: "Welcome to Adventure Quests."
   },
   {
     prompt:
-      "Teach me an interesting fact about flowers and plants.",
+      "Teach me an interesting fact about flowers from the library.",
     notice: "Welcome to the Flower Garden."
   },
   {
     prompt: "",
     notice:
-      "Inventory will become available when the game reward system is connected."
+      "Inventory will become available when the reward system is connected."
   }
 ];
 
@@ -451,8 +825,7 @@ function setupNavigation() {
     button.style.width = "100%";
     button.style.textAlign = "left";
 
-    button.title =
-      "Open learning shortcut";
+    button.title = "Open learning shortcut";
 
     button.setAttribute(
       "aria-pressed",
@@ -460,16 +833,15 @@ function setupNavigation() {
     );
 
     button.append(...item.childNodes);
+
     item.replaceWith(button);
 
     button.addEventListener("click", () => {
-      if (busy) return;
+      if (busy || !configured) return;
 
       const action = navigationActions[index];
 
       if (!action) return;
-
-      // Preserve any unfinished user message.
 
       if (action.prompt && input.value.trim()) {
         status.textContent =
@@ -500,16 +872,11 @@ function setupNavigation() {
       status.textContent = action.notice;
 
       if (action.prompt) {
-        input.value = action.prompt;
+        fillPrompt(action.prompt);
       }
 
       if (index !== 4) {
         input.focus();
-
-        input.scrollIntoView({
-          behavior: "smooth",
-          block: "nearest"
-        });
       }
     });
   });
@@ -529,22 +896,33 @@ async function initialize() {
   try {
     const session = await request("/api/session");
 
+    configured = Boolean(session.configured);
+
     messages.replaceChildren();
 
-    for (const message of session.messages) {
-      addMessage(
-        message.role,
-        message.content
-      );
+    const history = Array.isArray(session.messages)
+      ? session.messages
+      : [];
+
+    if (history.length) {
+      history.forEach(message => {
+        addMessage(
+          message.role,
+          message.content
+        );
+      });
+
+      scrollToBottom();
+
+    } else {
+      showWelcome();
     }
 
-    status.textContent = session.configured
+    status.textContent = configured
       ? "Flora is ready."
       : "Add your project prompt and API key.";
 
     setBusy(false);
-
-    scrollToBottom();
 
   } catch (error) {
     status.textContent =
