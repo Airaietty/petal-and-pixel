@@ -637,7 +637,7 @@ function displayToolStatus(tools) {
 
     status.appendChild(
       document.createTextNode(
-        "Tools requested: " + names.join(", ")
+        "Game tools used: " + names.join(", ")
       )
     );
 
@@ -645,6 +645,151 @@ function displayToolStatus(tools) {
     status.textContent = "Flora is ready.";
     status.title = "";
   }
+}
+
+// ==========================================
+// GAME PANELS (journey, flowers, inventory)
+// ==========================================
+
+let lastGame = null;
+
+function pulseCard(id) {
+  const card = document.querySelector(id);
+
+  if (!card) return;
+
+  card.classList.remove("pulse");
+
+  // Restart the animation.
+  void card.offsetWidth;
+
+  card.classList.add("pulse");
+}
+
+function renderGame(game) {
+  if (!game) return;
+
+  // ----- Journey -----
+
+  const percent = game.max_level
+    ? 100
+    : Math.round((game.xp_into_level / game.xp_for_next) * 100);
+
+  document.querySelector("#journey-level").textContent =
+    "Level " + game.level + (game.max_level ? " (max)" : "") +
+    " - " + game.xp + " XP";
+
+  document.querySelector("#xp-fill").style.width =
+    percent + "%";
+
+  document
+    .querySelector(".xp-bar")
+    .setAttribute("aria-valuenow", String(percent));
+
+  document.querySelector("#journey-detail").textContent =
+    game.active_quest
+      ? "Active quest: " + game.active_quest.title +
+        " (" + game.active_quest.guild + ")"
+      : game.quests_completed + " of " + game.quests_total +
+        " quests completed.";
+
+  // ----- Flower garden -----
+
+  const grid = document.querySelector("#flower-grid");
+
+  const collected = game.flowers.filter(
+    flower => flower.count > 0
+  ).length;
+
+  document.querySelector("#flower-count").textContent =
+    collected + " of " + game.flowers.length +
+    " blooms collected";
+
+  grid.replaceChildren();
+
+  game.flowers.forEach(flower => {
+    const slot = document.createElement("div");
+
+    slot.className = "flower-slot";
+
+    if (flower.count === 0) slot.classList.add("locked");
+    if (flower.rarity === "rare" && flower.count > 0) {
+      slot.classList.add("rare");
+    }
+
+    slot.title = flower.count > 0
+      ? flower.name + " (" + flower.rarity + ") x" + flower.count
+      : "Undiscovered bloom";
+
+    slot.appendChild(createPixelIcon(flower.icon, 28));
+
+    if (flower.count > 1) {
+      const badge = document.createElement("span");
+
+      badge.className = "slot-count";
+      badge.textContent = "x" + flower.count;
+
+      slot.appendChild(badge);
+    }
+
+    grid.appendChild(slot);
+  });
+
+  // ----- Inventory -----
+
+  const list = document.querySelector("#item-list");
+
+  list.replaceChildren();
+
+  if (!game.items.length) {
+    const empty = document.createElement("li");
+
+    empty.className = "empty";
+    empty.textContent =
+      "Your bag is empty. Complete a quest to earn items.";
+
+    list.appendChild(empty);
+
+  } else {
+    game.items.forEach(item => {
+      const row = document.createElement("li");
+
+      const name = document.createElement("span");
+      name.textContent = item.name;
+
+      const count = document.createElement("span");
+      count.className = "item-count";
+      count.textContent = "x" + item.count;
+
+      row.append(createPixelIcon(item.icon, 22), name, count);
+
+      list.appendChild(row);
+    });
+  }
+
+  // ----- Highlight what changed -----
+
+  if (lastGame) {
+    if (game.xp !== lastGame.xp) pulseCard("#card-journey");
+
+    const flowerTotal = list => list.reduce(
+      (sum, flower) => sum + flower.count, 0
+    );
+
+    if (flowerTotal(game.flowers) !== flowerTotal(lastGame.flowers)) {
+      pulseCard("#card-flowers");
+    }
+
+    const itemTotal = list => list.reduce(
+      (sum, item) => sum + item.count, 0
+    );
+
+    if (itemTotal(game.items) !== itemTotal(lastGame.items)) {
+      pulseCard("#card-inventory");
+    }
+  }
+
+  lastGame = game;
 }
 
 // ==========================================
@@ -686,6 +831,8 @@ form.addEventListener("submit", async event => {
     );
 
     displayToolStatus(result.tools);
+
+    renderGame(result.game);
 
   } catch (error) {
     hideTyping();
@@ -747,6 +894,10 @@ reset.addEventListener("click", async () => {
   try {
     await request("/api/reset", {});
 
+    lastGame = null;
+
+    renderGame((await request("/api/session")).game);
+
     hideTyping();
 
     input.value = "";
@@ -796,19 +947,17 @@ const navigationActions = [
     notice: "Welcome to the Book Corner."
   },
   {
-    prompt:
-      "What educational quests can I try? Tell me if the quest tools are not available yet.",
+    prompt: "Give me a quest!",
     notice: "Welcome to Adventure Quests."
   },
   {
     prompt:
-      "Teach me an interesting fact about flowers from the library.",
+      "Show my flower collection and tell me how to earn more blooms.",
     notice: "Welcome to the Flower Garden."
   },
   {
-    prompt: "",
-    notice:
-      "Inventory will become available when the reward system is connected."
+    prompt: "What is in my inventory?",
+    notice: "Opening your inventory."
   }
 ];
 
@@ -875,9 +1024,7 @@ function setupNavigation() {
         fillPrompt(action.prompt);
       }
 
-      if (index !== 4) {
-        input.focus();
-      }
+      input.focus();
     });
   });
 }
@@ -897,6 +1044,8 @@ async function initialize() {
     const session = await request("/api/session");
 
     configured = Boolean(session.configured);
+
+    renderGame(session.game);
 
     messages.replaceChildren();
 

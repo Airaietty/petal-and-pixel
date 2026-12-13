@@ -132,22 +132,30 @@
 
         <h2>Adventure Progress</h2>
 
-        <div class="progress-card">
+        <div class="progress-card" id="card-journey">
           <span>🎮</span>
           <h3>Your Journey</h3>
-          <p>Quest system coming soon.</p>
+          <p id="journey-level">Level 1 - 0 XP</p>
+          <div class="xp-bar" role="progressbar" aria-label="XP toward next level"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="xp-fill" id="xp-fill"></div>
+          </div>
+          <p id="journey-detail">Ask Flora for a quest to begin.</p>
         </div>
 
-        <div class="progress-card">
+        <div class="progress-card" id="card-flowers">
           <span>🌷</span>
           <h3>Flower Collection</h3>
-          <p>Complete quests to unlock blooms once the reward system is available.</p>
+          <p id="flower-count">0 of 8 blooms collected</p>
+          <div class="flower-grid" id="flower-grid"></div>
         </div>
 
-        <div class="progress-card">
-          <span>📖</span>
-          <h3>Learning Journal</h3>
-          <p>Every discovery is a new beginning.</p>
+        <div class="progress-card" id="card-inventory">
+          <span>🎒</span>
+          <h3>Inventory</h3>
+          <ul class="item-list" id="item-list">
+            <li class="empty">Your bag is empty. Complete a quest to earn items.</li>
+          </ul>
         </div>
 
       </aside>

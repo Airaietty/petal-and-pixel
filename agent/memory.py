@@ -5,6 +5,8 @@ from secrets import token_urlsafe
 from threading import Lock
 from time import monotonic
 
+from tools.game import new_player
+
 HISTORY_MESSAGES = 10
 MAX_SESSIONS = 100
 IDLE_SECONDS = 3600
@@ -15,6 +17,7 @@ class Conversation:
     messages: list[dict] = field(default_factory=list)
     touched: float = field(default_factory=monotonic)
     lock: Lock = field(default_factory=Lock)
+    player: dict = field(default_factory=new_player)  # quests, XP, flowers, items
 
     def remember(self, user, reply):
         self.messages.extend([

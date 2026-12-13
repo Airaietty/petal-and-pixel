@@ -15,6 +15,7 @@ load_dotenv(ROOT / ".env")
 from agent.memory import open_conversation
 from agent.prompt import SYSTEM_PROMPT
 from agent.workflow import reply
+from tools.game import current_player, snapshot
 
 app = FastAPI(title="DS314 Chatbot Starter")
 app.mount("/web", StaticFiles(directory=ROOT / "web"), name="web")
@@ -48,7 +49,8 @@ def session(request: Request, response: Response):
     conversation = browser_chat(request, response)
     with conversation.lock:
         configured = bool(SYSTEM_PROMPT.strip() and os.getenv("GEMINI_API_KEY", "").strip())
-        return {"configured": configured, "messages": list(conversation.messages)}
+        return {"configured": configured, "messages": list(conversation.messages),
+                "game": snapshot(conversation.player)}
 
 
 @app.post("/api/reset")
@@ -64,11 +66,14 @@ def chat(body: ChatInput, request: Request, response: Response):
     conversation = browser_chat(request, response)
     if not conversation.lock.acquire(blocking=False):
         raise HTTPException(409, "Please wait for your previous message to finish.")
+    marker = current_player.set(conversation.player)  # lets game tools find this player
     try:
         result = reply(body.message, list(conversation.messages))
         conversation.remember(body.message, result["answer"])
+        result["game"] = snapshot(conversation.player)
         return result
     finally:
+        current_player.reset(marker)
         conversation.lock.release()
 
 

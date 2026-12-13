@@ -1,0 +1,967 @@
+/* ==========================================
+   PETAL & PIXEL
+   Cozy Cafe x Crimson RPG
+
+   Aira: Pink + Matcha Green
+   Jave: Crimson Red + Obsidian Black
+   ========================================== */
+
+:root {
+  --pink: #ebc6d6;
+  --pink-light: #f4e0e9;
+  --pink-strong: #d58ba9;
+
+  --matcha: #a9c28b;
+  --sage: #8fa779;
+  --green: #4e663f;
+  --green-dark: #35482e;
+
+  --red: #b53845;
+  --red-light: #d65b66;
+  --red-dark: #742630;
+
+  --black: #19171b;
+  --charcoal: #252126;
+  --panel-dark: #302930;
+  --dark-border: #51434b;
+
+  --cream: #f8f1e9;
+  --white: #fffaf5;
+  --brown: #8c7469;
+  --text: #453940;
+  --border: #dcc9cc;
+
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+
+  background: var(--black);
+}
+
+/* GLOBAL RESET */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      #4b303e,
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at top right,
+      #52252c,
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      #35442f,
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #211d22,
+      #19171b
+    );
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--matcha);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--black);
+}
+
+/* MAIN APPLICATION */
+
+.app {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   HEADER - SHARED IDENTITY
+   ========================================== */
+
+.app-header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  padding: 22px 28px;
+  margin-bottom: 24px;
+
+  background:
+    linear-gradient(
+      110deg,
+      #302630 0%,
+      #19171b 55%,
+      #3d2027 100%
+    );
+
+  border: 1px solid var(--dark-border);
+  border-bottom: 3px solid var(--red);
+  border-radius: 12px;
+
+  box-shadow: 0 7px 0 #100e11;
+  overflow: hidden;
+}
+
+.app-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    var(--pink) 0%,
+    var(--pink) 25%,
+    var(--matcha) 25%,
+    var(--matcha) 50%,
+    var(--red) 50%,
+    var(--red) 75%,
+    #080809 75%
+  );
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+
+  width: 62px;
+  height: 62px;
+
+  background: var(--pink);
+  border: 2px solid var(--pink-strong);
+  border-radius: 10px;
+
+  font-size: 30px;
+  box-shadow: 4px 4px 0 #100e11;
+}
+
+.brand h1 {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  color: var(--pink);
+  letter-spacing: 0.5px;
+}
+
+.brand p {
+  color: var(--matcha);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.sdg-badge {
+  padding: 9px 15px;
+
+  background: #3e252d;
+  color: #f3cbd4;
+
+  border: 1px solid var(--red);
+  border-radius: 5px;
+
+  font-size: 12px;
+  font-weight: bold;
+
+  box-shadow: 3px 3px 0 #100e11;
+}
+
+/* ==========================================
+   THREE COLUMN LAYOUT
+   ========================================== */
+
+.workspace {
+  display: grid;
+  grid-template-columns:
+    230px minmax(0, 1fr) 250px;
+
+  gap: 22px;
+  align-items: start;
+}
+
+.sidebar,
+.chat-panel,
+.progress-panel {
+  min-width: 0;
+  padding: 22px;
+  border-radius: 12px;
+}
+
+/* ==========================================
+   SIDEBAR - JAVE'S RPG STYLE
+   ========================================== */
+
+.sidebar {
+  background: var(--black);
+  border: 1px solid var(--dark-border);
+  border-top: 3px solid var(--red);
+  box-shadow: 5px 5px 0 #100e11;
+}
+
+.sidebar-heading h2 {
+  font-family: Georgia, serif;
+  color: var(--pink);
+  font-size: 23px;
+}
+
+.sidebar-heading p {
+  margin-top: 5px;
+  color: #ac9aa4;
+  font-size: 12px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 54px;
+  padding: 12px;
+
+  background: var(--panel-dark);
+  color: #e9dce2;
+
+  border: 1px solid var(--dark-border);
+  border-radius: 6px;
+
+  font-size: 13px;
+  font-weight: bold;
+
+  box-shadow: 3px 3px 0 #100e11;
+  transition: 0.2s ease;
+}
+
+.nav-item:hover {
+  transform: translateX(3px);
+  border-color: var(--pink-strong);
+  background: #40323e;
+}
+
+/* Cafe Lounge - Aira */
+
+.nav-item.active {
+  background: #384a32;
+  color: #dcebc9;
+
+  border: 1px solid var(--sage);
+  border-left: 4px solid var(--matcha);
+}
+
+/* Book Corner */
+
+.nav-item:nth-child(2) {
+  border-left: 4px solid var(--pink-strong);
+}
+
+/* Adventure Quests - Jave */
+
+.nav-item:nth-child(3) {
+  background: #49232b;
+  color: #f4d1d6;
+
+  border: 1px solid var(--red-dark);
+  border-left: 4px solid var(--red-light);
+}
+
+.nav-item:nth-child(3):hover {
+  background: #65303b;
+}
+
+/* Flower Garden - Aira */
+
+.nav-item:nth-child(4) {
+  border-left: 4px solid var(--matcha);
+}
+
+/* Inventory - Jave */
+
+.nav-item:nth-child(5) {
+  border-left: 4px solid var(--red);
+}
+
+/* GARDEN NOTE */
+
+.garden-note {
+  margin-top: 30px;
+  padding: 20px 12px;
+
+  background: #332831;
+  border: 1px solid #765365;
+  border-bottom: 3px solid var(--pink-strong);
+  border-radius: 8px;
+
+  text-align: center;
+}
+
+.garden-note span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.garden-note p {
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--pink);
+}
+
+/* ==========================================
+   CHAT PANEL - AIRA'S COZY CAFE
+   ========================================== */
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 650px;
+
+  background: var(--cream);
+
+  border: 2px solid #b49ca6;
+  border-top: 4px solid var(--pink-strong);
+
+  box-shadow: 6px 6px 0 #100e11;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.companion {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.flora-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 56px;
+  height: 56px;
+
+  background: var(--pink);
+  border: 2px solid var(--pink-strong);
+  border-radius: 10px;
+
+  font-size: 27px;
+
+  box-shadow: 3px 3px 0 #d3a9bb;
+}
+
+.companion h2 {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 27px;
+}
+
+.companion p {
+  color: var(--brown);
+  font-size: 12px;
+}
+
+/* NEW CONVERSATION BUTTON */
+
+#reset {
+  background: var(--charcoal);
+  color: #f2dbe6;
+
+  border: 1px solid var(--red-dark);
+  border-radius: 5px;
+  padding: 10px 14px;
+
+  font-size: 12px;
+  font-weight: bold;
+
+  box-shadow: 3px 3px 0 #d6bdc5;
+}
+
+#reset:hover:not(:disabled) {
+  background: var(--red-dark);
+  color: white;
+}
+
+/* CONNECTION STATUS */
+
+#status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+
+  margin: 14px 0;
+}
+
+#status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--sage);
+  box-shadow: 0 0 0 3px #a9c28b30;
+}
+
+/* ==========================================
+   CHAT MESSAGES
+   ========================================== */
+
+#messages {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  flex: 1;
+
+  min-height: 340px;
+  max-height: 480px;
+
+  overflow-y: auto;
+  padding: 12px 8px;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--sage) transparent;
+}
+
+#messages:empty::before {
+  content:
+    "Welcome, adventurer! Your story begins here.";
+
+  color: var(--brown);
+  text-align: center;
+
+  font-family: Georgia, serif;
+  font-style: italic;
+
+  margin: auto;
+  padding: 30px;
+}
+
+article {
+  padding: 16px 19px;
+  max-width: 90%;
+
+  font-size: 14px;
+  line-height: 1.8;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  animation: appear 0.25s ease;
+}
+
+/* Flora's pink dialogue */
+
+article.assistant {
+  align-self: flex-start;
+
+  background: linear-gradient(
+    135deg,
+    #f2dce6,
+    #ebcbd9
+  );
+
+  color: #503b48;
+
+  border: 1px solid #d4acbd;
+  border-left: 4px solid var(--pink-strong);
+  border-radius: 4px 12px 12px 12px;
+
+  box-shadow: 3px 3px 0 #e4cbd3;
+}
+
+/* Player's matcha dialogue */
+
+article.user {
+  align-self: flex-end;
+
+  background: linear-gradient(
+    135deg,
+    #e2ebd5,
+    #cedfbb
+  );
+
+  color: var(--green-dark);
+
+  border: 1px solid #b2c69a;
+  border-right: 4px solid var(--sage);
+  border-radius: 12px 4px 12px 12px;
+
+  box-shadow: 3px 3px 0 #d9dece;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   MESSAGE INPUT
+   ========================================== */
+
+#chat {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  margin-top: 15px;
+}
+
+#chat label {
+  display: block;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+#message {
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+
+  padding: 14px;
+
+  background: var(--white);
+  color: var(--text);
+
+  border: 1px solid #cbb5bd;
+  border-radius: 8px;
+
+  outline: none;
+}
+
+#message:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px #a9c28b40;
+}
+
+#message::placeholder {
+  color: #99818c;
+}
+
+/* Jave's crimson action button */
+
+#send {
+  background: linear-gradient(
+    180deg,
+    #bd414e,
+    #8e2c37
+  );
+
+  color: white;
+
+  border: 1px solid #742630;
+  border-bottom: 4px solid #501e28;
+  border-radius: 7px;
+
+  padding: 12px 23px;
+
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+
+  box-shadow: 3px 3px 0 #dcc3ca;
+}
+
+#send:hover:not(:disabled) {
+  background: linear-gradient(
+    180deg,
+    #d75b68,
+    #a33240
+  );
+
+  transform: translateY(-2px);
+}
+
+#send:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================
+   ADVENTURE PANEL - JAVE'S GAMING WORLD
+   ========================================== */
+
+.progress-panel {
+  background: var(--black);
+
+  border: 1px solid var(--dark-border);
+  border-top: 3px solid var(--red);
+
+  box-shadow: 5px 5px 0 #100e11;
+}
+
+.progress-panel h2 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  color: var(--pink);
+
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid var(--dark-border);
+}
+
+.progress-card {
+  position: relative;
+  margin-bottom: 17px;
+  padding: 18px;
+
+  border-radius: 7px;
+  box-shadow: 3px 3px 0 #100e11;
+}
+
+/* Adventure Journey - RED + BLACK */
+
+.progress-card:nth-of-type(1) {
+  background: linear-gradient(
+    135deg,
+    #48232c,
+    #301b22
+  );
+
+  border: 1px solid #873541;
+  border-left: 4px solid var(--red-light);
+}
+
+.progress-card:nth-of-type(1) h3 {
+  color: #f5c6cd;
+}
+
+.progress-card:nth-of-type(1) p {
+  color: #d2a8b0;
+}
+
+/* Flower Collection - MATCHA */
+
+.progress-card:nth-of-type(2) {
+  background: linear-gradient(
+    135deg,
+    #3d5036,
+    #2d3b28
+  );
+
+  border: 1px solid #6d845d;
+  border-left: 4px solid var(--matcha);
+}
+
+.progress-card:nth-of-type(2) h3 {
+  color: #d7e6c5;
+}
+
+.progress-card:nth-of-type(2) p {
+  color: #b6c9a6;
+}
+
+/* Learning Journal - PINK + BLACK */
+
+.progress-card:nth-of-type(3) {
+  background: linear-gradient(
+    135deg,
+    #493340,
+    #332630
+  );
+
+  border: 1px solid #805669;
+  border-left: 4px solid var(--pink-strong);
+}
+
+.progress-card:nth-of-type(3) h3 {
+  color: var(--pink);
+}
+
+.progress-card:nth-of-type(3) p {
+  color: #cfacbd;
+}
+
+.progress-card:last-child {
+  margin-bottom: 0;
+}
+
+.progress-card span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.progress-card h3 {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.progress-card p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   PIXEL ART ICONS
+   SerenityOS assets
+   ========================================== */
+
+.pixel-icon {
+  width: 32px;
+  height: 32px;
+
+  object-fit: contain;
+  image-rendering: pixelated;
+  vertical-align: middle;
+
+  flex-shrink: 0;
+}
+
+.brand-icon .pixel-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.flora-avatar .pixel-icon {
+  width: 38px;
+  height: 38px;
+}
+
+.nav-item .pixel-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.progress-card .pixel-icon,
+.garden-note .pixel-icon {
+  width: 40px;
+  height: 40px;
+}
+
+#send .pixel-icon {
+  width: 18px;
+  height: 18px;
+  margin-left: 5px;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding: 25px 5px;
+
+  color: #b8a3ae;
+  font-size: 11px;
+}
+
+footer p:first-child {
+  color: var(--pink);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 1100px) {
+  .workspace {
+    grid-template-columns:
+      200px minmax(0, 1fr);
+  }
+
+  .progress-panel {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .progress-panel h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .progress-card {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 12px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .app-header {
+    padding: 18px;
+  }
+
+  .brand h1 {
+    font-size: 26px;
+  }
+
+  .brand p {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand-icon .pixel-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .sidebar,
+  .chat-panel,
+  .progress-panel {
+    padding: 16px;
+  }
+
+  .navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .nav-item {
+    padding: 8px 10px;
+    font-size: 11px;
+    min-height: 42px;
+  }
+
+  .nav-item .pixel-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .garden-note {
+    display: none;
+  }
+
+  .chat-panel {
+    min-height: 550px;
+  }
+
+  #messages {
+    min-height: 300px;
+    max-height: 420px;
+  }
+
+  article {
+    max-width: 95%;
+    font-size: 13px;
+  }
+
+  #send {
+    padding: 10px 15px;
+  }
+
+  .progress-panel {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
