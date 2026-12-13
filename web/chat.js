@@ -74,3 +74,81 @@ request("/api/session").then((session) => {
 }).catch((error) => {
   status.textContent = error.message + " Refresh the page to reconnect.";
 });
+// ========================================
+// PETAL & PIXEL - PIXEL ART ICONS
+// ========================================
+
+// Artwork by SerenityOS contributors.
+// BSD 2-Clause License.
+
+const pixelBase =
+  "https://cdn.jsdelivr.net/gh/SerenityOS/serenity@80baeb29708ae10f4a4cc8a07ca57e9876c3e3d8/Base/res/emoji/";
+
+const pixelIcons = {
+  "🌷": "1F337",
+  "🌸": "1F338",
+  "☕": "2615",
+  "📚": "1F4DA",
+  "🎮": "1F3AE",
+  "🎒": "1F392",
+  "🌱": "1F331",
+  "📖": "1F4D6",
+  "⭐": "2B50",
+  "🌻": "1F33B",
+  "🏆": "1F3C6",
+  "✿": "1F338",
+  "✨": "2728"
+};
+
+function applyPixelIcons() {
+  const elements = document.querySelectorAll(
+    ".brand-icon, .flora-avatar, .nav-item, " +
+    ".garden-note span, .progress-card span, #send"
+  );
+
+  elements.forEach(element => {
+    Array.from(element.childNodes).forEach(node => {
+      if (node.nodeType !== Node.TEXT_NODE) return;
+
+      const fragment = document.createDocumentFragment();
+
+      for (const character of node.textContent) {
+        if (pixelIcons[character]) {
+          const image = document.createElement("img");
+
+          image.src =
+            pixelBase +
+            "U%2B" +
+            pixelIcons[character] +
+            ".png";
+
+          image.className = "pixel-icon";
+          image.alt = "";
+
+          image.onerror = () => {
+            image.replaceWith(
+              document.createTextNode(character)
+            );
+          };
+
+          fragment.appendChild(image);
+        } else {
+          fragment.appendChild(
+            document.createTextNode(character)
+          );
+        }
+      }
+
+      node.replaceWith(fragment);
+    });
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    applyPixelIcons
+  );
+} else {
+  applyPixelIcons();
+}

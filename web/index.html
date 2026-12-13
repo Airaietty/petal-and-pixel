@@ -3,27 +3,164 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO: Add your project name and describe the actual service below. -->
-  <title>Your Project Name</title>
+
+  <title>Petal & Pixel | Your Cozy Learning Adventure</title>
+
   <link rel="stylesheet" href="/web/style.css">
   <script src="/web/chat.js" defer></script>
 </head>
+
 <body>
-  <main>
-    <header>
-      <div>
-        <h1>Your Project Name</h1>
-        <p>Describe what your chatbot helps users do.</p>
+
+  <main class="app">
+
+    <!-- PROJECT BRANDING -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon">🌷</span>
+        <div>
+          <h1>Petal & Pixel</h1>
+          <p>Sip. Read. Play. Bloom.</p>
+        </div>
       </div>
-      <button type="button" id="reset" disabled>New conversation</button>
+
+      <span class="sdg-badge">
+        SDG 4 — Quality Education
+      </span>
     </header>
-    <p id="status" role="status">Connecting…</p>
-    <section id="messages" aria-label="Conversation" aria-live="polite"></section>
-    <form id="chat">
-      <label for="message">Your message</label>
-      <textarea id="message" rows="2" maxlength="1500" required></textarea>
-      <button id="send" disabled>Send</button>
-    </form>
+
+    <div class="workspace">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+
+        <div class="sidebar-heading">
+          <h2>Our Little World</h2>
+          <p>Learn at your own pace.</p>
+        </div>
+
+        <nav class="navigation">
+          <div class="nav-item active">
+  <img class="pixel-icon"
+    src="https://cdn.jsdelivr.net/gh/SerenityOS/serenity@80baeb29708ae10f4a4cc8a07ca57e9876c3e3d8/Base/res/emoji/U%2B2615.png"
+    alt="">
+  Cafe Lounge
+</div>
+
+          <div class="nav-item">
+            📚 Book Corner
+          </div>
+
+          <div class="nav-item">
+            🎮 Adventure Quests
+          </div>
+
+          <div class="nav-item">
+            🌷 Flower Garden
+          </div>
+
+          <div class="nav-item">
+            🎒 Inventory
+          </div>
+        </nav>
+
+        <div class="garden-note">
+          <span>🌱</span>
+          <p>Knowledge grows one petal at a time.</p>
+        </div>
+
+      </aside>
+
+      <!-- CHAT AREA -->
+      <section class="chat-panel">
+
+        <div class="chat-header">
+
+          <div class="companion">
+            <div class="flora-avatar">🌸</div>
+
+            <div>
+              <h2>Flora</h2>
+              <p>Your AI adventure companion</p>
+            </div>
+          </div>
+
+          <button type="button" id="reset" disabled>
+            + New conversation
+          </button>
+
+        </div>
+
+        <p id="status" role="status">
+          Connecting to Flora...
+        </p>
+
+        <section
+          id="messages"
+          aria-label="Conversation"
+          aria-live="polite">
+        </section>
+
+        <!-- MESSAGE INPUT -->
+        <form id="chat">
+
+          <label for="message">
+            What would you like to discover today?
+          </label>
+
+          <div class="input-wrapper">
+
+            <textarea
+              id="message"
+              rows="2"
+              maxlength="1500"
+              placeholder="Talk to Flora..."
+              required></textarea>
+
+            <button id="send" disabled>
+              Send ✿
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- GAME PROGRESS -->
+      <aside class="progress-panel">
+
+        <h2>Adventure Progress</h2>
+
+        <div class="progress-card">
+          <span>🎮</span>
+          <h3>Your Journey</h3>
+          <p>Quest system coming soon.</p>
+        </div>
+
+        <div class="progress-card">
+          <span>🌷</span>
+          <h3>Flower Collection</h3>
+          <p>Complete quests to unlock blooms once the reward system is available.</p>
+        </div>
+
+        <div class="progress-card">
+          <span>📖</span>
+          <h3>Learning Journal</h3>
+          <p>Every discovery is a new beginning.</p>
+        </div>
+
+      </aside>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>Petal & Pixel © 2026</p>
+      <p>Made for DS314 — Introduction to Generative AI</p>
+    </footer>
+
   </main>
+
 </body>
 </html>
